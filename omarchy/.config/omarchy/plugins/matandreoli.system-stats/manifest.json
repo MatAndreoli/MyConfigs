@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "matandreoli.system-stats",
+  "name": "System Stats",
+  "version": "1.0.0",
+  "author": "matandreoli",
+  "description": "CPU, memory and disk usage in the bar, with a live detail card on click.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "System Stats",
+    "description": "CPU, memory and disk usage in the bar, with a live detail card on click.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "schema": [
+      {
+        "key": "showCpu",
+        "type": "boolean",
+        "label": "Show CPU",
+        "defaultValue": true,
+        "description": "Overall processor load, as a percentage."
+      },
+      {
+        "key": "showMemory",
+        "type": "boolean",
+        "label": "Show memory",
+        "defaultValue": true,
+        "description": "Memory in use as a share of installed RAM."
+      },
+      {
+        "key": "showDisk",
+        "type": "boolean",
+        "label": "Show disk",
+        "defaultValue": true,
+        "description": "Usage of the filesystem mounted at /."
+      }
+    ]
+  }
+}

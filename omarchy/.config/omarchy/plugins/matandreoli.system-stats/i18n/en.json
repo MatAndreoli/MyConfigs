@@ -1,0 +1,15 @@
+{
+  "tooltip": "CPU, memory and disk — click for details",
+  "card.title": "System",
+  "card.live": "live · %1s",
+  "cpu.label": "CPU",
+  "cpu.threads": {
+    "one": "%1 thread",
+    "other": "%1 threads"
+  },
+  "memory.label": "Memory",
+  "memory.used": "used",
+  "memory.cached": "cached",
+  "memory.free": "free",
+  "disk.label": "Disk"
+}

@@ -48,6 +48,9 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "matandreoli.system-stats"
+        },
+        {
           "id": "omarchy.tailscale"
         },
         {
@@ -84,7 +87,10 @@
     "alanfortlink.clipboard",
     "io.github.sirjul1337.lock-explorer"
   ],
-  "disabledPlugins": ["omarchy.clipboard", "omarchy.lock"],
+  "disabledPlugins": [
+    "omarchy.clipboard",
+    "omarchy.lock"
+  ],
   "dock": {
     "pinned": [
       "org.gnome.Nautilus",
@@ -110,7 +116,9 @@
     },
     {
       "design": "seismograph",
-      "favorites": ["seismograph"],
+      "favorites": [
+        "seismograph"
+      ],
       "id": "io.github.sirjul1337.lock-explorer",
       "openAs": "panel",
       "tourSeen": true
