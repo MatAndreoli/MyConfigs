@@ -2,6 +2,10 @@
 
 Exemplo: Vaultwarden. Para outros backups, veja a seção 10.
 
+> **Com este repositório, use o `install.sh`** (passo a passo no [README](../README.md)).
+> As seções 6, 9 e 10 descrevem a versão manual, que o instalador substitui: não crie
+> script, `.service` ou `.timer` na mão, porque o instalador os sobrescreve.
+
 ## 1. Cloudflare (painel)
 
 - R2 Object Storage → Create bucket: `vw-backup` (classe Standard)
