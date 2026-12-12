@@ -149,10 +149,18 @@ check_skills() {
   done < <(jq -r '.entries | keys[]' "$dir/.metadata.json")
 }
 
+# O skillshare expande o ~ ao gravar o config.yaml; o arquivo vale para qualquer máquina.
+portable_config() {
+  sed -i -E "s#^([[:space:]]*(skills|agents|path): )($HOME|/home/[^/]+|/root)/#\\1~/#" \
+    "$AI_DIR/skillshare/config.yaml"
+}
+
 install_skills() {
+  portable_config
   restore_skills
   migrate_skills
   sync_skillshare
+  portable_config
 }
 
 install_plugins() {
@@ -258,6 +266,7 @@ cmd_after_pull() {
   local plugin
   skillshare update --all </dev/null || FAILED+=("atualização das skills")
   sync_skillshare
+  portable_config
   for plugin in superpowers@claude-plugins-official cache-tax@cache-tax-mod; do
     claude plugin update "$plugin" -y </dev/null || FAILED+=("atualização do plugin $plugin")
   done

@@ -10,6 +10,9 @@ targets:
   claude:
     skills:
       path: ~/.claude/skills
+      exclude:
+        - code-review
+        - skill-creator
     agents:
       exclude:
         - '*'

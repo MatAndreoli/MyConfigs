@@ -61,6 +61,23 @@ grep -q 'FALHOU: skill sumiu' out
 if grep -q 'FALHOU: skill tdd' out; then false; fi
 echo "$MANIFEST" > "$meta"
 
+echo "== o config.yaml do repo não fica com caminhos absolutos"
+cfg="$AI_DIR/skillshare/config.yaml"
+sed -i 's#~/#/home/outro/#g' "$cfg"
+run >/dev/null
+if grep -qE '(skills|agents|path): /' "$cfg"; then false; fi
+grep -q 'path: ~/.claude/skills' "$cfg"
+# o próprio skillshare expande o ~ ao gravar
+cp "$STUBS/skillshare" "$ROOT/skillshare.stub"
+cat > "$STUBS/skillshare" <<'EOF'
+#!/bin/sh
+echo "skillshare $*" >> "$LOG"
+case "$*" in sync*) sed -i "s#~/#$HOME/#g" "$HOME/.config/skillshare/config.yaml";; esac
+EOF
+run >/dev/null 2>&1 || true
+if grep -qE '(skills|agents|path): /' "$cfg"; then false; fi
+cp "$ROOT/skillshare.stub" "$STUBS/skillshare"
+
 echo "== o manifesto só muda quando a versão muda"
 meta="$HOME/.config/skillshare/skills/.metadata.json"
 echo '{"entries":{"tdd":{"source":"github.com/a/b","installed_at":"ontem","commit":"c1"}}}' > "$meta"; cp "$meta" "$ROOT/meta.orig"
