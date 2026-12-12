@@ -51,3 +51,4 @@ Backup novo (ex.: pihole): `cp -r backup/_template backup/pihole`, troque `NOME`
 
 Segredos ficam só em `/etc/restic-NOME.env` e `/root/.restic-pass`, nunca no repositório.
 Referência completa (R2, restauração, manutenção): [backup/restic-backup.md](backup/restic-backup.md).
+Testes: `bash backup/test.sh`.
