@@ -274,6 +274,8 @@ cmd_after_pull() {
 
 main() {
   export PATH="$PATH:$HOME/.local/bin:$HOME/.opencode/bin"
+  # Dentro de ai/, o skillshare tomaria a pasta skillshare/ como um projeto.
+  cd "$HOME"
   local cmd=install arg
   for arg in "$@"; do
     case "$arg" in

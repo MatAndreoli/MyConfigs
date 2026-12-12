@@ -160,3 +160,4 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 . "$HOME/.local/share/../bin/env"
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"; if [ -f ~/.config/ai/secrets.env ]; then set -a; . ~/.config/ai/secrets.env; set +a; fi # myconfigs-ai
