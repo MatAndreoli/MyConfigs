@@ -36,3 +36,16 @@ require("default.hypr.toggles")
 o.window({ class = "^org\\.omarchy\\.cliamp$" }, { workspace = "special:scratchpad silent" })
 
 require("hypr.omacast")
+
+-- Ajuste do Glassy windows: o modo glassy deixa as janelas com 75% de opacidade.
+-- Aqui subimos para 90% (menos transparente). O "override" é necessário porque
+-- as opacidades de várias regras se multiplicam por padrão; sem ele a regra
+-- glassy continuaria valendo por baixo. Valores = janela ativa / inativa.
+-- Só se aplica quando o modo glassy está ativo, para não interferir em
+-- Transparent/Opaque.
+local paths = require("default.hypr.paths")
+local glassy = io.open(paths.state_home .. "/omarchy/toggles/hypr/window-glassy.lua", "r")
+if glassy then
+	glassy:close()
+	o.window(".*", { opacity = ".87 override 0.90 override" })
+end

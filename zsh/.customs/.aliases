@@ -9,9 +9,9 @@ alias .3='cd ../../..'
 alias .4='cd ../../../..'
 alias .5='cd ../../../../..'
 if command -v eza &> /dev/null; then
-  alias ls='eza -lh --group-directories-first --icons=auto'
+  alias ls='eza -lh --group-directories-first --icons=auto --git'
   alias lsa='ls -a'
-  alias lt='eza --tree --level=2 --long --icons --git'
+  alias lt='eza --tree --group-directories-first --level=2 --long --icons --git'
   alias lta='lt -a'
 fi
 nv() {
