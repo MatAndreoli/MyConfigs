@@ -74,3 +74,34 @@ Backup novo (ex.: pihole): `cp -r backup/_template backup/pihole`, troque `NOME`
 Segredos ficam só em `/etc/restic-NOME.env` e `/root/.restic-pass`, nunca no repositório.
 Referência completa (R2, restauração, manutenção): [backup/restic-backup.md](backup/restic-backup.md).
 Testes: `bash backup/test.sh`.
+
+## IA (Claude Code e OpenCode)
+
+Máquina nova (Ubuntu ou Arch):
+
+```bash
+git clone https://github.com/MatAndreoli/MyConfigs.git ~/MyConfigs
+~/MyConfigs/ai/install.sh
+```
+
+Depois, uma vez por máquina:
+
+1. Descomente e preencha as linhas de `~/.config/ai/secrets.env` e abra um shell novo.
+2. Faça login: `claude` e `opencode auth login`.
+
+| Comando | O que faz |
+|---|---|
+| `ai/install.sh` | instala; pode rodar várias vezes |
+| `ai/install.sh update` | `git pull`, reinstala, atualiza skills e plugins |
+| `ai/install.sh --browser` | inclui os MCPs playwright e chrome-devtools (exige Chrome/Chromium); a escolha fica gravada |
+
+Skills, agentes e MCPs são do [skillshare](https://github.com/runkids/skillshare); `~/.config/skillshare`
+aponta para `ai/skillshare/`. Depois de mudar algo, faça commit do que aparecer lá.
+
+- Skill de terceiros: `skillshare install <repo> -s <nome>` e `skillshare sync`.
+- Skill própria: crie em `ai/skillshare/skills/<nome>/` e libere no `ai/skillshare/.gitignore`.
+- MCP: `skillshare mcp add` e `skillshare sync mcp`.
+
+Arquivos que já existiam viram `<nome>.bak-<data>`; skills antigas vão para `~/.config/ai/backup/`.
+O Claude Code grava no `ai/claude/settings.json`: revise antes do commit, o repositório é público.
+Testes: `bash ai/test.sh`.

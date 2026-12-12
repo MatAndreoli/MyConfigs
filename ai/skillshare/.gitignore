@@ -1,0 +1,6 @@
+# As skills de terceiros são baixadas pelo "skillshare install" a partir do .metadata.json.
+# Skill própria: acrescente uma linha "!skills/<nome>/".
+skills/*
+!skills/.metadata.json
+!skills/revealjs/
+__pycache__/

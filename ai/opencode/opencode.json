@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "hefesto",
+  "warming": true,
+  "keybinds": {
+    "leader": "ctrl+x",
+    "editor_open": "<leader>e"
+  },
+  "update": "disable",
+  "plugins": [
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ]
+}

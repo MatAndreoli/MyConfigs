@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/runkids/skillshare/main/schemas/config.schema.json
+
+sources:
+  skills: ~/.config/skillshare/skills
+  agents: ~/.config/skillshare/agents
+
+mode: merge
+
+targets:
+  claude:
+    skills:
+      path: ~/.claude/skills
+    agents:
+      exclude:
+        - '*'
+  opencode:
+    skills:
+      path: ~/.config/opencode/skills
+
+mcp:
+  servers:
+    github:
+      transport: streamable-http
+      url: https://api.githubcopilot.com/mcp/
+      bearerToken:
+        fromEnv: GITHUB_PERSONAL_ACCESS_TOKEN
+      targets:
+        - claude
+        - opencode
+
+ignore:
+  - .DS_Store
+  - .git/
+  - __pycache__/
+
+audit:
+  block_threshold: CRITICAL
