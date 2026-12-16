@@ -73,4 +73,7 @@ hl.config({
 })
 -- <<< omaland managed block <<<
 
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "easeOutQuint", style = "slide" })
+-- Troca de workspace: um deslocamento curto (20% da tela) com fade, em vez da tela
+-- inteira, para o movimento continuar legível sem atrasar o atalho.
+-- speed é em décimos de segundo (1.8 = 180ms); a curva vem do padrão do Omarchy.
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1.8, bezier = "easeOutQuint", style = "slidefade 20%" })

@@ -169,7 +169,16 @@ BarWidget {
     modeProc.running = true
   }
 
+  // After a layout change the active capsule shows the new mode for a moment.
+  property bool announceMode: false
+
+  Timer {
+    id: modeFlash
+    interval: 1200
+  }
+
   function refresh() {
+    root.announceMode = true
     root.modeCache = ({})
     root.modeGeneration++
     readMode()
@@ -186,7 +195,7 @@ BarWidget {
     root.bar.run(command)
   }
 
-  Component.onCompleted: refresh()
+  Component.onCompleted: readMode()
   onMonitorChanged: root.showActiveMode()
 
   Connections {
@@ -221,7 +230,10 @@ BarWidget {
         // A read that started before a refresh may predate the change.
         if (!mode || root.modeProcGeneration !== root.modeGeneration) return
         root.modeCache[root.modeProcWorkspace] = mode
-        if (root.modeProcWorkspace === root.activeWorkspaceId()) root.activeMode = mode
+        if (root.modeProcWorkspace !== root.activeWorkspaceId()) return
+        if (root.announceMode && mode !== root.activeMode) modeFlash.restart()
+        root.announceMode = false
+        root.activeMode = mode
       }
     }
     onExited: {
@@ -245,176 +257,113 @@ BarWidget {
   implicitWidth: grid.implicitWidth + trailingGap
   implicitHeight: grid.implicitHeight
 
-  // The slot this monitor shows, as an index into the row below.
-  readonly property int activeIndex: {
-    if (root.monitor === null) return -1
-    return root.workspaceIds().indexOf(root.activeWorkspaceId())
-  }
+  // As text, so the row is only rebuilt when the ids really change: Hyprland
+  // refreshes the list often, and rebuilding would cut the animation short.
+  readonly property string idsKey: root.workspaceIds().join(",")
+  readonly property var ids: root.idsKey.split(",").map(Number)
 
-  // Rubber Dock: the highlight is a pill with two sides that spring on their own.
-  // The side facing the move is stiff and arrives first, the far side is lazy and
-  // catches up, so the pill stretches across the gap and, keeping its area,
-  // squashes across its short axis before it settles.
-  //
-  // Springs run on the model the source component uses (a = -k * dx - c * v,
-  // mass 1) and carry its tokens unchanged:
-  //   --dock-lead:  640 38   the side that leads the move
-  //   --dock-trail: 150 16   the side that lags, this is what makes the stretch
-  Rectangle {
-    id: marker
-    z: -1
-
-    // Bound through `count` too: itemAt() itself notifies nothing, so a binding
-    // that only reads the index stays null from before the row was built.
-    readonly property var slotItem: {
-      var count = repeater.count
-      return root.activeIndex >= 0 && root.activeIndex < count ? repeater.itemAt(root.activeIndex) : null
-    }
-    readonly property color tint: root.bar ? root.bar.barForeground : Commons.Color.foreground
-
-    readonly property real leadSpring: 640
-    readonly property real leadDamping: 38
-    readonly property real trailSpring: 150
-    readonly property real trailDamping: 16
-
-    // A vertical bar stacks the row, so the pill travels down instead of across.
-    readonly property bool across: !root.vertical
-    readonly property real baseLength: !slotItem ? 1 : (across ? slotItem.width : slotItem.height)
-    readonly property real crossBase: !slotItem ? root.barSize : (across ? slotItem.height : slotItem.width)
-
-    // The resting sides of the slot this monitor shows, along the row's axis.
-    readonly property real targetStart: !slotItem ? 0 : (across ? grid.x + slotItem.x : grid.y + slotItem.y)
-    readonly property real targetEnd: targetStart + baseLength
-
-    // The sides the springs chase, and the side the move is heading to.
-    property real edgeStart: 0
-    property real edgeEnd: 0
-    property real startVelocity: 0
-    property real endVelocity: 0
-    property bool movingForward: true
-    // The first placement is a position, not a move: springs only start after it.
-    property bool placed: false
-
-    readonly property bool atRest: Math.abs(edgeStart - targetStart) < 0.2
-      && Math.abs(edgeEnd - targetEnd) < 0.2
-      && Math.abs(startVelocity) < 3 && Math.abs(endVelocity) < 3
-
-    // The stretched length, and the area-preserving squash it gives the other axis.
-    readonly property real length: Math.max(edgeEnd - edgeStart, baseLength * 0.66)
-    readonly property real girth: crossBase * Math.min(1.1, Math.max(0.66, 1 / Math.sqrt(length / baseLength)))
-
-    function place() {
-      if (!slotItem) {
-        placed = false
-        ticker.stop()
-        return
-      }
-      // Reducing motion drops the travel rather than softening it.
-      if (!placed || Style.reduceMotion) {
-        edgeStart = targetStart
-        edgeEnd = targetEnd
-        startVelocity = 0
-        endVelocity = 0
-        placed = true
-        return
-      }
-      movingForward = (targetStart + targetEnd) >= (edgeStart + edgeEnd)
-      ticker.running = true
-    }
-
-    onTargetStartChanged: place()
-    onTargetEndChanged: place()
-
-    // The source component steps its springs four times a frame, with the frame
-    // delta capped at a thirtieth of a second. Integrating it the same way keeps
-    // the motion identical and a stalled frame from flinging the pill away.
-    function advance(frameSeconds) {
-      var dt = Math.min(frameSeconds, 1 / 30)
-      if (!(dt > 0)) return
-      var sk = movingForward ? trailSpring : leadSpring
-      var sc = movingForward ? trailDamping : leadDamping
-      var ek = movingForward ? leadSpring : trailSpring
-      var ec = movingForward ? leadDamping : trailDamping
-      var h = dt / 4
-      for (var i = 0; i < 4; i++) {
-        startVelocity += (-sk * (edgeStart - targetStart) - sc * startVelocity) * h
-        edgeStart += startVelocity * h
-        endVelocity += (-ek * (edgeEnd - targetEnd) - ec * endVelocity) * h
-        edgeEnd += endVelocity * h
-      }
-      if (atRest) ticker.stop()
-    }
-
-    FrameAnimation {
-      id: ticker
-      running: false
-      onTriggered: marker.advance(frameTime)
-    }
-
-    x: !slotItem ? 0 : (across ? edgeStart : slotItem.x + (slotItem.width - width) / 2)
-    y: !slotItem ? 0 : (across ? slotItem.y + (slotItem.height - height) / 2 : edgeStart)
-    width: across ? length : girth
-    height: across ? girth : length
-    radius: Math.min(Style.cornerRadius, Math.min(width, height) / 2)
-    color: Qt.rgba(tint.r, tint.g, tint.b, 0.14)
-    opacity: slotItem ? 1 : 0
-
-    Behavior on opacity {
-      NumberAnimation { duration: Style.duration(160); easing.type: Easing.OutCubic }
-    }
-
-    // The underline rides the pill, so it stretches and squashes with it.
-    Rectangle {
-      anchors.left: parent.left
-      anchors.right: parent.right
-      anchors.bottom: parent.bottom
-      anchors.leftMargin: Style.space(4)
-      anchors.rightMargin: Style.space(4)
-      anchors.bottomMargin: Style.space(3)
-      height: Math.max(2, Style.space(2))
-      radius: height / 2
-      color: Commons.Color.accent
-    }
-  }
+  // Capsule: every workspace is a dot, and the one this monitor shows stretches
+  // into a pill with its number. The neighbours slide along as it grows.
+  readonly property real dotSize: Style.space(6)
+  readonly property real pillLength: Style.space(26)
+  readonly property real pillGirth: Style.space(16)
+  readonly property real dotGap: Style.space(8)
+  readonly property color tint: root.bar ? root.bar.barForeground : Commons.Color.foreground
 
   GridLayout {
     id: grid
     anchors.fill: parent
     anchors.rightMargin: root.trailingGap
-    columns: root.vertical ? 1 : root.workspaceIds().length
-    columnSpacing: root.vertical ? 0 : Style.space(1)
-    rowSpacing: root.vertical ? Style.space(2) : 0
+    columns: root.vertical ? 1 : root.ids.length
+    columnSpacing: 0
+    rowSpacing: 0
 
     Repeater {
-      id: repeater
-      model: root.workspaceIds()
+      model: root.ids
 
       WidgetButton {
+        id: button
         required property int modelData
+        required property int index
 
         readonly property var workspace: root.workspaceById(modelData)
         readonly property bool occupied: workspace !== null && workspace.toplevels.values.length > 0
         readonly property bool shown: root.monitor !== null && root.monitor.activeWorkspace !== null && root.monitor.activeWorkspace.id === modelData
         readonly property int slot: root.slotOf(modelData)
-        readonly property bool firstGuest: root.blockOf(modelData) !== root.block && index > 0 && root.blockOf(root.workspaceIds()[index - 1]) === root.block
-        required property int index
+        readonly property bool firstGuest: root.blockOf(modelData) !== root.block && index > 0 && root.blockOf(root.ids[index - 1]) === root.block
+        readonly property bool showMode: shown && (tooltipHovered || modeFlash.running)
+
+        // Length of the mark along the row, animated once for both the mark and
+        // the slot around it, so the row's total width holds still.
+        property real markLength: shown ? root.pillLength : root.dotSize
+        property real markGirth: shown ? root.pillGirth : root.dotSize
+        Behavior on markLength {
+          NumberAnimation { duration: Style.duration(200); easing.type: Easing.Bezier; easing.bezierCurve: Style.easeOut }
+        }
+        Behavior on markGirth {
+          NumberAnimation { duration: Style.duration(200); easing.type: Easing.Bezier; easing.bezierCurve: Style.easeOut }
+        }
 
         // A gap sets visiting workspaces apart from the monitor's own.
         Layout.leftMargin: firstGuest && !root.vertical ? Style.space(6) : 0
         Layout.topMargin: firstGuest && root.vertical ? Style.space(6) : 0
 
         bar: root.bar
-        text: shown ? root.modeGlyph(root.activeMode) : (slot === root.slots ? "0" : String(slot))
-        opacity: occupied || shown ? 1 : 0.5
-        horizontalMargin: 6
-        verticalPadding: 6
-        fixedWidth: root.vertical ? root.barSize : Style.space(20)
-        fixedHeight: root.barSize
+        // The capsule is drawn below; the text only says there is something to show.
+        text: slot === root.slots ? "0" : String(slot)
+        labelVisible: false
+        fixedWidth: root.vertical ? root.barSize : markLength + root.dotGap
+        fixedHeight: root.vertical ? markLength + root.dotGap : root.barSize
         onPressed: function() {
           if (shown) root.cycleLayout()
           else root.focusWorkspace(modelData)
         }
         onWheelMoved: function(delta) { root.scrollWorkspaces(delta) }
+
+        Rectangle {
+          anchors.centerIn: parent
+          width: root.vertical ? button.markGirth : button.markLength
+          height: root.vertical ? button.markLength : button.markGirth
+          radius: Math.min(width, height) / 2
+          scale: button.pressScale
+          color: button.shown ? Commons.Color.accent
+            : Qt.rgba(root.tint.r, root.tint.g, root.tint.b, button.occupied ? 0.65 : 0.28)
+
+          Behavior on color {
+            ColorAnimation { duration: Style.duration(160) }
+          }
+
+          Text {
+            textFormat: Text.PlainText
+            anchors.centerIn: parent
+            text: button.text
+            color: Commons.Color.background
+            font.family: button.fontFamily
+            font.pixelSize: Style.font.caption
+            font.bold: true
+            opacity: button.shown && !button.showMode ? 1 : 0
+
+            Behavior on opacity {
+              NumberAnimation { duration: Style.duration(120); easing.type: Easing.OutCubic }
+            }
+          }
+
+          OpticalGlyph {
+            anchors.centerIn: parent
+            width: Style.bar.iconCanvas
+            height: Style.bar.iconCanvas
+            text: root.modeGlyph(root.activeMode)
+            fontFamily: button.fontFamily
+            fontSize: Style.font.caption
+            paintedSize: root.dotSize + Style.space(4)
+            color: Commons.Color.background
+            opacity: button.showMode ? 1 : 0
+
+            Behavior on opacity {
+              NumberAnimation { duration: Style.duration(120); easing.type: Easing.OutCubic }
+            }
+          }
+        }
       }
     }
   }
