@@ -78,7 +78,7 @@
           "id": "tabs",
           "type": "block",
           "content": {
-            "mod": "tabs-anim",
+            "mod": "tabs-anim-custom",
             "props": {
               "variant": "stretch"
             }

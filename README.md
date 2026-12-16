@@ -16,18 +16,15 @@ stow nvim
 
 ### herdr
 
-Herdr writes its own files into `~/.config/herdr-app`, so stow must link files individually:
+`~/.config/herdr-app` é um symlink para a pasta do repo, e o app grava os próprios arquivos ali.
+O `.gitignore` ignora tudo nessa pasta, menos o que está liberado: ao criar um mod, layout ou tema, libere-o lá.
+Não rode `git clean -x`, que apaga o estado do app.
+
+Em uma máquina nova, com `~/.config/herdr-app` ainda inexistente:
 
 ```bash
-stow --no-folding herdr
-```
-
-If Herdr recreates a file while you restow (it does when one goes missing), delete that target and run stow again right away.
-
-Herdr does not render SVG icons through symlinks, so `herdr/.stow-local-ignore` skips `*.svg`. After a fresh stow, copy them by hand:
-
-```bash
-cp herdr/.config/herdr-app/mods/tabs-anim/*.svg ~/.config/herdr-app/mods/tabs-anim/
+mkdir -p ~/.config/herdr   # evita que logs e sockets do herdr caiam no repo
+stow herdr
 ```
 
 ## IA (Claude Code e OpenCode)

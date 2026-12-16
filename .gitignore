@@ -3,3 +3,26 @@
 tmux*.log
 zsh/.customs/.grafeas_cmds
 zsh/.customs/.waliases
+
+# herdr-app: o app grava nesta pasta, então só entra o que estiver liberado aqui
+herdr/.config/herdr-app/**
+!herdr/.config/herdr-app/**/
+!herdr/.config/herdr-app/keys.json
+!herdr/.config/herdr-app/settings.json
+!herdr/.config/herdr-app/layouts/carbon.json
+!herdr/.config/herdr-app/layouts/glass.json
+!herdr/.config/herdr-app/themes/glass.json
+!herdr/.config/herdr-app/themes/nord.json
+!herdr/.config/herdr-app/backgrounds/glass.jpg
+!herdr/.config/herdr-app/mods/agents-anim/main.js
+!herdr/.config/herdr-app/mods/agents-anim/mod.json
+!herdr/.config/herdr-app/mods/agents-anim/*.svg
+!herdr/.config/herdr-app/mods/spaces-anim/main.js
+!herdr/.config/herdr-app/mods/spaces-anim/mod.json
+!herdr/.config/herdr-app/mods/spaces-anim/*.svg
+!herdr/.config/herdr-app/mods/tabs-anim/main.js
+!herdr/.config/herdr-app/mods/tabs-anim/mod.json
+!herdr/.config/herdr-app/mods/tabs-anim/*.svg
+!herdr/.config/herdr-app/mods/tabs-anim-custom/main.js
+!herdr/.config/herdr-app/mods/tabs-anim-custom/mod.json
+!herdr/.config/herdr-app/mods/tabs-anim-custom/*.svg
