@@ -1,0 +1,352 @@
+{
+  "id": "obsidian-glass",
+  "name": "Obsidian Glass",
+  "creators": [
+    "matandreoli"
+  ],
+  "blurb": "Vidro líquido preto que assume as cores da capa. Letras grandes com desfoque em cascata, no estilo Apple Music.",
+  "source": "Original",
+  "accent": "cover",
+  "background": {
+    "mode": "kawarp",
+    "saturation": 1.7,
+    "speed": 1.5,
+    "np_dim": 0.48,
+    "page_dim": 0.3,
+    "reactive": 0.8,
+    "audio_speed": 2,
+    "crossfade_secs": 1.4,
+    "beat_threshold": 0.6,
+    "auto_dim": 0.4,
+    "dither": 0.008,
+    "blur_passes": 8,
+    "video_backdrop": true,
+    "solid": "#050506",
+    "layer": {
+      "opacity": 0.25,
+      "saturate": 0.8
+    },
+    "scrim_gradient": [
+      0.1,
+      0.4
+    ]
+  },
+  "lyrics": {
+    "letter_wave": {
+      "on": false
+    },
+    "wobble": false,
+    "hover_reveal": true,
+    "instrumental": "dots",
+    "opacity_transition": {
+      "secs": 0.45
+    },
+    "blur_transition": {
+      "secs": 0.45
+    },
+    "scroll_transition": {
+      "secs": 0.3
+    },
+    "edge_fade": [
+      0.08,
+      0.1
+    ],
+    "font": "Inter",
+    "weight": "bold",
+    "font_rem": [
+      [
+        0,
+        3.4
+      ],
+      [
+        1279,
+        4.6
+      ]
+    ],
+    "line_height": 1.2,
+    "letter_spacing_em": -0.02,
+    "line_padding_rem": 1.7,
+    "anchor": 0.36,
+    "dim_alpha": 0.24,
+    "past": [
+      [
+        0.35,
+        3
+      ],
+      [
+        0.2,
+        5
+      ]
+    ],
+    "upcoming": [
+      [
+        1,
+        1.5
+      ],
+      [
+        0.9,
+        3
+      ],
+      [
+        0.8,
+        4.5
+      ],
+      [
+        0.7,
+        6
+      ],
+      [
+        0.6,
+        8
+      ]
+    ],
+    "rest_scale": 0.96,
+    "scale_secs": 0.45,
+    "scale_ease": [
+      0.2,
+      0.9,
+      0.3,
+      1
+    ],
+    "word_rise_px": 3,
+    "word_rise_secs": 0.25,
+    "word_rise_ratio": 0.8,
+    "glow_alpha": 0.08,
+    "long_glow_alpha": 0.7,
+    "scroll_curve": [
+      620,
+      30,
+      640,
+      40,
+      28
+    ],
+    "instrumental_breathe": [
+      0.94,
+      1.06,
+      2.6
+    ]
+  },
+  "cover": {
+    "radius": 22,
+    "shadow": 0.45,
+    "shadow_blur": 60,
+    "shadow_offset": 20,
+    "outline": [
+      1,
+      0.1
+    ],
+    "open_scale": 0.9,
+    "open_fade": true,
+    "open_secs": 0.5
+  },
+  "now_playing": {
+    "title_align": "left",
+    "title_px": 26,
+    "artist_px": 17,
+    "artist_alpha": 0.72,
+    "title_edge_fade": 16,
+    "header_autohide": true,
+    "no_lyrics": {
+      "rem": 2.4,
+      "icon": true,
+      "center_after": 1.4
+    }
+  },
+  "chrome": {
+    "player_bar": "floating",
+    "bar_height": 62,
+    "bar_radius": 40,
+    "bar_margin": [
+      18,
+      16
+    ],
+    "bar_border_alpha": 0.12,
+    "bar_shadow": [
+      12,
+      40,
+      0.45
+    ],
+    "progress_at": "bottom",
+    "progress_px": 3,
+    "progress_inset": 44,
+    "progress_track": 0.14,
+    "thumb_px": 44,
+    "thumb_radius": 12,
+    "bar_byline_alpha": 0.75,
+    "byline_marquee": true,
+    "marquee_fade": 12,
+    "bar_color": "#0b0b0d",
+    "bar_max_px": 1180,
+    "progress_color": "white",
+    "play_button": "bare",
+    "bar_layout": "song_middle",
+    "bar_pad": [
+      20,
+      0
+    ],
+    "bar_align": "content"
+  },
+  "app": {
+    "page_bg": "same",
+    "sidebar": "floating",
+    "sidebar_alpha": 0.32,
+    "sidebar_border": 0.08,
+    "bar_alpha": 0.42,
+    "bar_border": true,
+    "card_radius": 14,
+    "card_stroke": 0,
+    "thumb_radius": 8,
+    "panel_radius": 20,
+    "menu_radius": 16,
+    "menu_border": 0.12,
+    "search_radius": 100,
+    "search_alpha": 0.08,
+    "search_border": 0.1,
+    "scrollbar": [
+      6,
+      0.25
+    ],
+    "controls": {
+      "ghost_outline": 0.1,
+      "press_scale": 0.94,
+      "hover_scale": 1.05,
+      "press_cards": 0.98,
+      "press_chips": 0.96,
+      "press_rows": 0.99
+    },
+    "nav_item": {
+      "radius": 12,
+      "hover": 0.07,
+      "selected": 0.13,
+      "hide_divider": true,
+      "rail_px": 88
+    },
+    "chip_look": {
+      "fill": 0.08,
+      "hover": 0.07,
+      "border": 0.08,
+      "weight": "medium",
+      "selected_weight": "semibold"
+    },
+    "card_look": {
+      "shadow": [
+        10,
+        30,
+        0.4
+      ],
+      "image_outline": 0,
+      "lift_px": 3,
+      "image_zoom": 0.03,
+      "play_ring": 0.14
+    },
+    "row_look": {
+      "radius": 12,
+      "hover": 0.07,
+      "current": 0.1,
+      "hover_menu": true
+    },
+    "menu_look": {
+      "alpha": 0.55,
+      "hover": 0.1,
+      "shadow": [
+        14,
+        44,
+        0.5
+      ],
+      "pop": [
+        0.96,
+        0.18
+      ],
+      "dialog_alpha": 0.62
+    },
+    "search_look": {
+      "drop_radius": 18,
+      "drop_ring": 0.12,
+      "drop_alpha": 0.6
+    },
+    "toast_look": {
+      "alpha": 0.6,
+      "border": [
+        0.12,
+        1
+      ],
+      "radius": 16
+    },
+    "glass": {
+      "top_bar": [
+        20,
+        1.4,
+        1
+      ],
+      "bar": [
+        28,
+        1.6,
+        1
+      ],
+      "menu": [
+        36,
+        1.6,
+        1
+      ],
+      "search_drop": [
+        36,
+        1.6,
+        1
+      ],
+      "toast": [
+        24,
+        1.5,
+        1
+      ],
+      "dialog": [
+        40,
+        1.5,
+        1
+      ],
+      "card_play": [
+        12,
+        1.4,
+        1
+      ],
+      "title_card": [
+        16,
+        1.4,
+        1
+      ],
+      "tabs": [
+        22,
+        1.5,
+        1
+      ],
+      "switch": [
+        16,
+        1.4,
+        1
+      ],
+      "resume": [
+        18,
+        1.5,
+        1
+      ],
+      "instrumental": [
+        14,
+        1.4,
+        1
+      ],
+      "search": [
+        16,
+        1.5,
+        1
+      ]
+    },
+    "heading_tracking_em": -0.015,
+    "ui_fade_secs": 0.22,
+    "page_rise_px": 8,
+    "np_open_secs": 0.5,
+    "font": "Inter",
+    "menu_color": "#0d0d10",
+    "text_dim": "#b4b4bc",
+    "chip_radius": 20,
+    "sidebar_full_height": true
+  }
+}
