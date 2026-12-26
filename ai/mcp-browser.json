@@ -7,7 +7,8 @@
       "@playwright/mcp@latest",
       "--executable-path",
       "__CHROME__",
-      "--headless"
+      "--headless",
+      "--isolated"
     ]
   },
   "chrome-devtools": {

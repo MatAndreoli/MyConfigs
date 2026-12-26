@@ -2,4 +2,13 @@
 
 ## Modelos (Claude Code)
 
-Use apenas Sonnet ou Haiku. Em todo subagente e revisão, passe `model: "sonnet"` ou `"haiku"` explicitamente, inclusive quando um skill pedir o modelo mais capaz.
+Em todo subagente, passe `model` explicitamente, mesmo quando um skill pedir outro modelo:
+- `haiku`: buscas, exploração e tarefas mecânicas simples. Nunca revisões.
+- `opus`: só planejamento e a revisão final do branch.
+- `sonnet`: todo o resto, incluindo implementação, correções e revisões pequenas.
+
+Nunca use Fable.
+
+## Respostas
+
+Responda sempre de forma concisa.

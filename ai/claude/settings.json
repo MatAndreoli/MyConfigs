@@ -1,15 +1,16 @@
 {
   "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
     "CLAUDE_CODE_PROMPT_CACHE_TTL": "5m",
     "CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL": "5m",
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
   },
   "attribution": {
     "commit": "",
     "pr": ""
   },
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -30,7 +31,8 @@
   },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
-    "cache-tax@cache-tax-mod": true
+    "cache-tax@cache-tax-mod": true,
+    "flightdeck@claude-flightdeck": true
   },
   "extraKnownMarketplaces": {
     "cache-tax-mod": {
@@ -43,6 +45,12 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "claude-flightdeck": {
+      "source": {
+        "source": "github",
+        "repo": "scasella/claude-flightdeck"
       }
     }
   },
