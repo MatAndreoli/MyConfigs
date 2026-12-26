@@ -40,7 +40,7 @@
           "id": "io.github.twiking.omacontrol"
         },
         {
-          "id": "omaplug"
+          "id": "io.github.fross100.omaplug"
         }
       ],
       "right": [
@@ -64,6 +64,9 @@
         },
         {
           "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.audio"
@@ -93,7 +96,7 @@
   ],
   "dock": {
     "pinned": [
-      "org.gnome.Nautilus",
+      "folio",
       "chromium",
       "foot",
       "omacalc",
@@ -101,16 +104,14 @@
       "X",
       "YouTube"
     ],
-    "position": "bottom"
+    "position": "bottom",
+    "visibility": "off"
   },
   "idle": {
     "lock": 1800,
     "screensaver": 180
   },
   "plugins": [
-    {
-      "id": "io.github.hugorolimf.alttab"
-    },
     {
       "id": "alanfortlink.clipboard"
     },
@@ -124,10 +125,10 @@
       "tourSeen": true
     },
     {
-      "id": "bobbynicholas.omaland"
+      "id": "typecraft.omacast"
     },
     {
-      "id": "typecraft.omacast"
+      "id": "io.github.mtolhuys.fathom"
     }
   ],
   "version": 1

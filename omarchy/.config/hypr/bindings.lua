@@ -37,16 +37,28 @@ o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "
 o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
 -- flea --picker: end.
 
--- Replace the default Spotify shortcut with YouTube Music.
-o.rebind("SUPER + SHIFT + M", "YouTube Music", { webapp = "https://music.youtube.com/" })
-o.rebind(
-	"SUPER + SHIFT + ALT + M",
-	"YouTube Music Playlist",
-	"omarchy-launch-tui cliamp 'https://music.youtube.com/playlist?list=PLBMzFpjT6EXA&si=nb4PJB3_lmoO6HpN'"
-)
+-- Replace the default music shortcuts with Aeri (YouTube Music): normal window / scratchpad (see aeri.lua).
+local aeri = require("hypr.aeri")
+o.rebind("SUPER + SHIFT + M", "Aeri", aeri.open)
+o.rebind("SUPER + SHIFT + ALT + M", "Aeri (scratchpad)", aeri.open_in_scratchpad)
 
 -- Herdr: SUPER + CTRL + RETURN opens the Herdr desktop app instead of the TUI.
 o.rebind("SUPER + CTRL + RETURN", "Herdr", { launch = "herdr-app" })
 
 hl.unbind("ALT + SPACE")
 hl.unbind("SUPER + SPACE")
+
+-- Dictation push-to-talk moved to Right Ctrl (set in Superwhisper), so Right Alt is only AltGr.
+hl.unbind("ALT + Alt_R")
+hl.unbind("ISO_Level3_Shift")
+
+-- fathom: begin
+do
+  local fathom = os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.mtolhuys.fathom/hypr/fathom.lua"
+  local file = io.open(fathom, "r")
+  if file then
+    file:close()
+    pcall(dofile, fathom)
+  end
+end
+-- fathom: end
