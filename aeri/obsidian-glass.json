@@ -32,12 +32,17 @@
     ]
   },
   "lyrics": {
+    "line_stagger": 0.04,
+    "instrumental_glow": 0.5,
+    "trans_color": "#ffffff",
+    "trans_alpha": 0.55,
+    "roman_color": "#ffffff",
+    "roman_alpha": 0.65,
     "letter_wave": {
       "on": false
     },
     "wobble": false,
     "hover_reveal": true,
-    "instrumental": "dots",
     "opacity_transition": {
       "secs": 0.45
     },
@@ -119,11 +124,6 @@
       640,
       40,
       28
-    ],
-    "instrumental_breathe": [
-      0.94,
-      1.06,
-      2.6
     ]
   },
   "cover": {
@@ -135,6 +135,7 @@
       1,
       0.1
     ],
+    "open_slide": 0.3,
     "open_scale": 0.9,
     "open_fade": true,
     "open_secs": 0.5
@@ -153,6 +154,11 @@
     }
   },
   "chrome": {
+    "thumb_glow": [
+      20,
+      0.6
+    ],
+    "thumb_glow_color": "accent",
     "player_bar": "floating",
     "bar_height": 62,
     "bar_radius": 40,
@@ -177,7 +183,11 @@
     "marquee_fade": 12,
     "bar_color": "#0b0b0d",
     "bar_max_px": 1180,
-    "progress_color": "white",
+    "progress_color": "accent",
+    "progress_gradient": [
+      "accent",
+      "white"
+    ],
     "play_button": "bare",
     "bar_layout": "song_middle",
     "bar_pad": [
