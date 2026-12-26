@@ -1,18 +1,58 @@
 -- Aeri (YouTube Music): abre normal ou no scratchpad, conforme quem chama.
 -- A regra fica desligada e só é ligada para a próxima janela aberta no scratchpad.
+-- Cada reload do Hyprland recria o estado Lua, e um deles pode ocorrer no boot antes
+-- de a janela abrir; por isso a ação pendente fica num arquivo da sessão.
 local CLASS = "ytm-rs"
 local COMMAND = "ytm-rs"
 local SCRATCHPAD = "special:scratchpad"
 
 local M = {}
--- O que fazer com a próxima janela: "normal", "scratchpad" (mostrar) ou nil.
-local pending = nil
+
+local function pending_path()
+	local runtime = os.getenv("XDG_RUNTIME_DIR")
+	local instance = os.getenv("HYPRLAND_INSTANCE_SIGNATURE")
+	if runtime and instance then
+		return runtime .. "/hypr/" .. instance .. "/aeri-pending"
+	end
+end
+
+local function load_pending()
+	local path = pending_path()
+	local file = path and io.open(path, "r")
+	if file then
+		local action = file:read("l")
+		file:close()
+		return action
+	end
+end
+
+-- O que fazer com a próxima janela: "normal", "scratchpad" (mostrar),
+-- "start" (scratchpad, sem mostrar) ou nil.
+local pending = load_pending()
 
 local rule = hl.window_rule({
 	match = { class = "^" .. CLASS .. "$" },
 	workspace = SCRATCHPAD .. " silent",
 })
-rule:set_enabled(false)
+
+local function set_pending(action)
+	pending = action
+	rule:set_enabled(action == "scratchpad" or action == "start")
+	local path = pending_path()
+	if not path then
+		return
+	end
+	if action then
+		local file = io.open(path, "w")
+		if file then
+			file:write(action, "\n")
+			file:close()
+		end
+	else
+		os.remove(path)
+	end
+end
+rule:set_enabled(pending == "scratchpad" or pending == "start")
 
 local function find()
 	for _, window in ipairs(hl.get_windows()) do
@@ -49,8 +89,7 @@ hl.on("window.open", function(window)
 		return
 	end
 	local action = pending
-	pending = nil
-	rule:set_enabled(false)
+	set_pending(nil)
 	if action == "normal" then
 		-- Com o scratchpad visível, o Hyprland abriria a janela dentro dele.
 		bring_here(window)
@@ -61,12 +100,11 @@ end)
 
 -- Abre (ou traz) no workspace atual.
 function M.open()
-	rule:set_enabled(false)
 	local window = find()
 	if window then
 		bring_here(window)
 	else
-		pending = "normal"
+		set_pending("normal")
 		hl.exec_cmd(o.launch(COMMAND))
 	end
 end
@@ -75,8 +113,7 @@ end
 function M.open_in_scratchpad()
 	local window = find()
 	if not window then
-		pending = "scratchpad"
-		rule:set_enabled(true)
+		set_pending("scratchpad")
 		hl.exec_cmd(o.launch(COMMAND))
 		return
 	end
@@ -88,8 +125,7 @@ end
 
 -- Início da sessão: scratchpad, sem mostrar.
 function M.start()
-	pending = nil
-	rule:set_enabled(true)
+	set_pending("start")
 	hl.exec_cmd(o.launch(COMMAND))
 end
 

@@ -35,6 +35,14 @@ require("default.hypr.toggles")
 -- o.window("qemu", { workspace = "5" })
 o.window({ class = "^org\\.omarchy\\.cliamp$" }, { workspace = "special:scratchpad silent" })
 
+-- Migaku (extensão do Brave): criador de cards sempre flutuante.
+o.window("^brave-lkhiljgmbeecmljiogckofcalncmfnfo-.*$", { float = true, center = true })
+
+-- Anki: janelas secundárias (Browse, Preview, configurações...) flutuantes;
+-- a principal ("<perfil> - Anki") continua encaixada.
+o.window("^anki$", { float = true, center = true })
+o.window({ class = "^anki$", title = "^.* - Anki$" }, { tile = true })
+
 require("hypr.omacast")
 
 -- Ajuste do Glassy windows: o modo glassy deixa as janelas com 75% de opacidade.

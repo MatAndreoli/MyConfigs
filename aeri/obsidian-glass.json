@@ -156,7 +156,7 @@
   "chrome": {
     "thumb_glow": [
       20,
-      0.6
+      0.2
     ],
     "thumb_glow_color": "accent",
     "player_bar": "floating",
